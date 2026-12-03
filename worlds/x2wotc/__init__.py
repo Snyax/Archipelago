@@ -221,12 +221,11 @@ class X2WOTCWorld(World):
 
         # Disable/enable Ranksanity
         for loc_name, loc_data in self.loc_manager.location_table.items():
-            if loc_data.type == "SoldierRank" and self.options.rank_sanity.is_excluded(loc_data.tags):
-                self.loc_manager.disable_location(loc_name)
-
-        for loc_name, loc_data in self.loc_manager.location_table.items():
-            if loc_data.type == "SoldierRank" and self.loc_manager.enabled[loc_name]:
-                self.item_manager.add_item(loc_data.normal_item)
+            if loc_data.type == "SoldierRank":
+                if self.options.rank_sanity.is_excluded(loc_data.tags):
+                    self.loc_manager.disable_location(loc_name)
+                elif self.loc_manager.enabled[loc_name] and loc_data.normal_item is not None:
+                    self.item_manager.add_item(loc_data.normal_item)
 
         # Disable/enable Chosen Huntsanity
         if self.options.chosen_hunt_sanity == "off":
