@@ -354,7 +354,7 @@ class X2WOTCWorld(World):
             self.random
         )
 
-    # Handle progressive item counts and update current power cache on collect/remove
+    # Handle progressive item counts and update power and rank caches on collect/remove
     def collect(self, state: CollectionState, item: Item) -> bool:
         changed = super().collect(state, item)
         if changed:
@@ -362,12 +362,20 @@ class X2WOTCWorld(World):
             item_key = self.item_manager.item_display_name_to_key[item.name]
             item_data = self.item_manager.item_table[item_key]
             state.x2wotc_power_cache[self.player] += item_data.power
+
+            # Porgressive item
             if item_data.stages is not None and new_count <= len(item_data.stages):
                 stage = item_data.stages[new_count - 1]
                 if stage is not None:
                     stage_data = self.item_manager.item_table[stage]
                     state.add_item(stage_data.display_name, self.player)
                     state.x2wotc_power_cache[self.player] += stage_data.power
+
+            # Base class rank cache
+            if item_key in self.rule_manager.base_class_promotion_items:
+                if new_count + 1 > state.x2wotc_rank_cache[self.player]:
+                    state.x2wotc_rank_cache[self.player] = new_count + 1
+
         return changed
 
     def remove(self, state: CollectionState, item: Item) -> bool:
@@ -377,12 +385,20 @@ class X2WOTCWorld(World):
             item_key = self.item_manager.item_display_name_to_key[item.name]
             item_data = self.item_manager.item_table[item_key]
             state.x2wotc_power_cache[self.player] -= item_data.power
+
+            # Progressive item
             if item_data.stages is not None and new_count < len(item_data.stages):
                 stage = item_data.stages[new_count]
                 if stage is not None:
                     stage_data = self.item_manager.item_table[stage]
                     state.remove_item(stage_data.display_name, self.player)
                     state.x2wotc_power_cache[self.player] -= stage_data.power
+
+            # Base class rank cache
+            if item_key in self.rule_manager.base_class_promotion_items:
+                if new_count + 1 == state.x2wotc_rank_cache[self.player] - 1:
+                    state.x2wotc_rank_valid[self.player] = False
+
         return changed
 
     def fill_slot_data(self):

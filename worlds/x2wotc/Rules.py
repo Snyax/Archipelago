@@ -16,14 +16,20 @@ if TYPE_CHECKING:
 class X2WOTCState(LogicMixin):
     x2wotc_power_cache: dict[int, float]
     x2wotc_power_valid: dict[int, bool]
+    x2wotc_rank_cache: dict[int, int]
+    x2wotc_rank_valid: dict[int, bool]
 
     def init_mixin(self, _: MultiWorld):
         self.x2wotc_power_cache = defaultdict(lambda: 0.0)
         self.x2wotc_power_valid = defaultdict(lambda: False)
+        self.x2wotc_rank_cache = defaultdict(lambda: 0)
+        self.x2wotc_rank_valid = defaultdict(lambda: False)
 
     def copy_mixin(self, other: CollectionState) -> CollectionState:
         other.x2wotc_power_cache = self.x2wotc_power_cache.copy()
         other.x2wotc_power_valid = self.x2wotc_power_valid.copy()
+        other.x2wotc_rank_cache = self.x2wotc_rank_cache.copy()
+        other.x2wotc_rank_valid = self.x2wotc_rank_valid.copy()
         return other
 
 
@@ -45,11 +51,13 @@ class RuleManager:
         # Compile promotion items for base soldier classes
         non_base_class_tags = self.options.rank_sanity.spark_tags | self.options.rank_sanity.faction_hero_tags
         self.base_class_promotion_items: set[str] = {
-            item_name
-            for item_name, item_data in self.item_manager.item_table.items()
-            if (item_data.type == "Promotion"
-                and self.item_manager.item_count[item_name] > 0
-                and not non_base_class_tags & item_data.tags)
+            loc_data.normal_item
+            for loc_data in self.loc_manager.location_table.values()
+            if (loc_data.type == "SoldierRank"
+                and loc_data.normal_item is not None
+                and loc_data.difficulty == 0.0
+                and self.item_manager.item_count[loc_data.normal_item] > 0
+                and not non_base_class_tags & self.item_manager.item_table[loc_data.normal_item].tags)
         }
 
     #==================================================================================================================#
@@ -101,10 +109,15 @@ class RuleManager:
     #------------------------------------------------------------------------------------------------------------------#
 
     def has_base_class_rank(self, state: CollectionState, rank: int) -> bool:
-        return any(
-            self.get_item_count(state, promotion_item) >= rank - 1
-            for promotion_item in self.base_class_promotion_items
-        )
+        if len(self.base_class_promotion_items) == 0:
+            return True
+        if not state.x2wotc_rank_valid[self.player]:
+            state.x2wotc_rank_cache[self.player] = max([
+                self.get_item_count(state, promotion_item) + 1
+                for promotion_item in self.base_class_promotion_items
+            ])
+            state.x2wotc_rank_valid[self.player] = True
+        return state.x2wotc_rank_cache[self.player] >= rank
 
     def get_rank_rule(self, rank: int) -> Callable[[CollectionState], bool]:
         return lambda state: self.has_base_class_rank(state, rank)
