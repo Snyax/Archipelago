@@ -289,7 +289,7 @@ class ItemManager:
             nothing_share,
         ]))
         num_names_pairs = [
-            # Sort by priority for filling missing items (due to rounding errors, or in case all shares are 0)
+            # Sort by priority for adjusting item counts (due to rounding errors, or in case all shares are 0)
             (round(items_per_share * nothing_share), sorted(self.nothing_items)),
             (round(items_per_share * resource_share), sorted(self.resource_items)),
             (round(items_per_share * weapon_mod_share), sorted(self.weapon_mod_items)),
@@ -298,13 +298,14 @@ class ItemManager:
             (round(items_per_share * trap_share), sorted(self.trap_items)),
         ]
 
-        # Adjust largest share to fill missing items, respecting priority
-        max_num = max([n for n, _ in num_names_pairs])
-        missing = num_filler_items - sum([n for n, _ in num_names_pairs])
-        for index, (num, names) in enumerate(num_names_pairs):
-            if num == max_num:
-                num_names_pairs[index] = (num + missing, names)
-                break
+        # Repeatedly adjust largest share to fix total item counts, respecting priority
+        nums = [num for num, _ in num_names_pairs]
+        while sum(nums) != num_filler_items:
+            change = num_filler_items - sum(nums) if sum(nums) < num_filler_items else -1
+            max_idx = max(range(len(nums)), key=lambda idx: nums[idx])
+            (max_num, names) = num_names_pairs[max_idx]
+            num_names_pairs[max_idx] = (max_num + change, names)
+            nums = [num for num, _ in num_names_pairs]
 
         # Add specified number of each type of filler/trap
         for (num, names) in num_names_pairs:
