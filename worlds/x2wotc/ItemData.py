@@ -43,6 +43,7 @@ class X2WOTCItemData(NamedTuple):
         if "stages" in kwargs:
             if not self.stages or Counter(kwargs["stages"]) != Counter(self.stages):
                 raise ValueError(f"Invalid replacement item stages: {self.stages} -> {kwargs["stages"]}.")
+            kwargs["shuffle_stages"] = None  # Only shuffle stages once
 
         return self._replace(**kwargs)
 
