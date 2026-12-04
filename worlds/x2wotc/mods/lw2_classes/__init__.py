@@ -37,7 +37,7 @@ id = 1335226018
 location_map = {
     f"LWOTC_{class_name}Rank{rank}": f"{class_name}Rank{rank}"
     for class_name in BASE_GAME_CLASS_NAMES
-    for rank in range(2, MAX_RANK + 1)
+    for rank in range(1, MAX_RANK + 1)
 }
 item_map = {
     f"{class_name}Rank": f"LWOTC_{class_name}Rank"
@@ -54,9 +54,11 @@ def generate_early(world: "X2WOTCWorld"):
     # This will not be compatible with other mods that want to do the same.
     if world.options.rank_sanity != "none":
         for soldier_class in BASE_GAME_CLASS_NAMES:
-            for rank in range(2, 8):
-                if world.loc_manager.enable_location(f"{soldier_class.title()}Rank{rank}"):
-                    world.item_manager.add_item(f"{soldier_class.title()}Rank")
+            for rank in range(1, 8):
+                loc_name = f"{soldier_class.title()}Rank{rank}"
+                item_name = world.loc_manager.location_table[loc_name].normal_item
+                if world.loc_manager.enable_location(loc_name) and item_name is not None:
+                    world.item_manager.add_item(item_name)
 
 brigadier_locations: dict[str, X2WOTCLocationData] = {
     f"{class_name}Rank8": X2WOTCLocationData(
@@ -77,10 +79,10 @@ lw2_class_locations: dict[str, X2WOTCLocationData] = {
         type = "SoldierRank",
         tags = {class_name.lower(), f"item:{class_name}Rank:{rank - 1}"},
         dlc = None,
-        normal_item = f"{class_name}Rank"
+        normal_item = f"{class_name}Rank" if rank > 1 else None
     )
     for class_name in LW2_CLASS_NAMES
-    for rank in range(2, MAX_RANK + 1)
+    for rank in range(1, MAX_RANK + 1)
 }
 
 locations: dict[str, X2WOTCLocationData] = {
@@ -96,21 +98,21 @@ config: dict[str, str] = {
         +DisabledDataEntries=DefaultSpecialist
         +DisabledDataEntries=DefaultSharpshooter
         +RanksanityData=(ID=LW2Assault, SoldierClass=LWOTC_Assault, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Grenadier, SoldierClass=LWOTC_Grenadier, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Gunner, SoldierClass=LWOTC_Gunner, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Ranger, SoldierClass=LWOTC_Ranger, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Sharpshooter, SoldierClass=LWOTC_Sharpshooter, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Shinobi, SoldierClass=LWOTC_Shinobi, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Specialist, SoldierClass=LWOTC_Specialist, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LW2Technical, SoldierClass=LWOTC_Technical, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         """
     )
 }

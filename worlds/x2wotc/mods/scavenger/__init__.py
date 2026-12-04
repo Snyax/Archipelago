@@ -15,7 +15,7 @@ id = 3158385565
 rule_priority = 0.0
 
 MAX_RANK = 8
-RANKS_STR = ", ".join(f"Ranks[{i-2}]={i}" for i in range(2, MAX_RANK+1))
+RANKS_STR = ", ".join(f"Ranks[{i-1}]={i}" for i in range(1, MAX_RANK+1))
 # Keys are internal names, values are localized names
 SOLDIER_CLASSES = {
     "ARFMScavenger": "Scavenger",
@@ -50,10 +50,10 @@ locations: dict[str, X2WOTCLocationData] = {
         id = get_new_location_id(),
         type = "SoldierRank",
         tags = {localized_name.lower().replace(" ", "_"), f"item:{internal_name}Rank:{rank - 1}"},
-        normal_item = f"{internal_name}Rank"
+        normal_item = f"{internal_name}Rank" if rank > 1 else None
     )
     for internal_name, localized_name in SOLDIER_CLASSES.items()
-    for rank in range(2, MAX_RANK + 1)
+    for rank in range(1, MAX_RANK + 1)
 }
 
 config: dict[str, str] = {

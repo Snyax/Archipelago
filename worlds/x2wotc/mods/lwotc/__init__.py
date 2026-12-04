@@ -18,6 +18,7 @@ id = 2683996590
 location_map = {
     "GaussWeapons": "_GaussWeapons_LW",
     "PlatedArmor": "_PlatedArmor_LW",
+    # Squaddie unchanged
     "SkirmisherRank2": "_Skirmisher_LWRank2",
     "SkirmisherRank3": "SkirmisherRank2",  # Corporal
     "SkirmisherRank4": "SkirmisherRank3",  # Sergeant
@@ -25,6 +26,7 @@ location_map = {
     "SkirmisherRank6": "_Skirmisher_LWRank6",
     "SkirmisherRank7": "_Skirmisher_LWRank7",
     "SkirmisherRank8": "_Skirmisher_LWRank8",
+    # Squaddie unchanged
     "ReaperRank2": "_Reaper_LWRank2",
     "ReaperRank3": "ReaperRank2",  # Corporal
     "ReaperRank4": "ReaperRank3",  # Sergeant
@@ -32,6 +34,7 @@ location_map = {
     "ReaperRank6": "_Reaper_LWRank6",
     "ReaperRank7": "_Reaper_LWRank7",
     "ReaperRank8": "_Reaper_LWRank8",
+    "TemplarRank1": "_Templar_LWRank1",
     "TemplarRank2": "_Templar_LWRank2",
     "TemplarRank3": "_Templar_LWRank3",
     "TemplarRank4": "_Templar_LWRank4",
@@ -167,17 +170,19 @@ def generate_early(world: "X2WOTCWorld"):
 
     # Override base game soldier ranks
     for (soldier_class, disable_ranks) in [
-        ("Ranger", range(2, 8)),
-        ("Grenadier", range(2, 8)),
-        ("Specialist", range(2, 8)),
-        ("Sharpshooter", range(2, 8)),
-        ("Reaper", range(4, 8)),  # Keep Corporal/Sergeant
-        ("Skirmisher", range(4, 8)),  # Keep Corporal/Sergeant
-        ("Templar", range(2, 8)),
+        ("Ranger", range(1, 8)),
+        ("Grenadier", range(1, 8)),
+        ("Specialist", range(1, 8)),
+        ("Sharpshooter", range(1, 8)),
+        ("Reaper", range(4, 8)),  # Keep Squaddie/Corporal/Sergeant
+        ("Skirmisher", range(4, 8)),  # Keep Squaddie/Corporal/Sergeant
+        ("Templar", range(1, 8)),
     ]:
         for rank in disable_ranks:
-            world.loc_manager.disable_location(f"{soldier_class}Rank{rank}")
-            world.item_manager.remove_item(f"{soldier_class}Rank")
+            loc_name = f"{soldier_class}Rank{rank}"
+            item_name = world.loc_manager.location_table[loc_name].normal_item
+            if world.loc_manager.disable_location(loc_name) and item_name is not None:
+                world.item_manager.remove_item(item_name)
 
     # Patch LWOTC PCSes into item pool
     world.item_manager.pcs_items.update(set(lwotc_pcs_items.keys()))
@@ -492,29 +497,29 @@ config: dict[str, str] = {
         +DisabledDataEntries=DefaultTemplar
         +DisabledDataEntries=DefaultSpark
         +RanksanityData=(ID=LWOTCAssault, SoldierClass=LWS_Assault, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCGrenadier, SoldierClass=LWS_Grenadier, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCGunner, SoldierClass=LWS_Gunner, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCRanger, SoldierClass=LWS_Ranger, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCSharpshooter, SoldierClass=LWS_Sharpshooter, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCShinobi, SoldierClass=LWS_Shinobi, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCSpecialist, SoldierClass=LWS_Specialist, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCTechnical, SoldierClass=LWS_Technical, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCReaper, SoldierClass=Reaper, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCSkirmisher, SoldierClass=Skirmisher, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCTemplar, SoldierClass=Templar, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         +RanksanityData=(ID=LWOTCSpark, SoldierClass=Spark, \\
-        Ranks[0]=2, Ranks[1]=3, Ranks[2]=4, Ranks[3]=5, Ranks[4]=6, Ranks[5]=7, Ranks[6]=8)
+        Ranks[0]=1, Ranks[1]=2, Ranks[2]=3, Ranks[3]=4, Ranks[4]=5, Ranks[5]=6, Ranks[6]=7, Ranks[7]=8)
         """
     ),
     "WOTCArchipelago_APClient": dedent(

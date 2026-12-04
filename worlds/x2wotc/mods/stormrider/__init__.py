@@ -16,7 +16,7 @@ id = 2042813766
 rule_priority = 0.0
 
 MAX_RANK = 7
-RANKS_STR = ", ".join(f"Ranks[{i-2}]={i}" for i in range(2, MAX_RANK+1))
+RANKS_STR = ", ".join(f"Ranks[{i-1}]={i}" for i in range(1, MAX_RANK+1))
 # Keys are internal names, values are localized names
 SOLDIER_CLASSES = {
     "Stormrider": "Stormrider",
@@ -41,10 +41,10 @@ locations: dict[str, X2WOTCLocationData] = {
         type = "SoldierRank",
         tags = {localized_name.lower().replace(" ", "_"), f"item:{internal_name}Rank:{rank - 1}"},
         difficulty = 25.0,  # Requires all other (GTS trainable) classes obtained first
-        normal_item = f"{internal_name}Rank"
+        normal_item = f"{internal_name}Rank" if rank > 1 else None
     )
     for internal_name, localized_name in SOLDIER_CLASSES.items()
-    for rank in range(2, MAX_RANK + 1)
+    for rank in range(1, MAX_RANK + 1)
 }
 
 config: dict[str, str] = {

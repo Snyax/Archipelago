@@ -992,7 +992,8 @@ default_soldier_ranks: dict[str, X2WOTCLocationData] = {
         type = "SoldierRank",
         tags = {soldier_class.lower(), f"item:{soldier_class}Rank:{rank - 1}"},
         dlc = dlc,
-        normal_item = f"{soldier_class}Rank"
+        difficulty = 0.0 if dlc is None else 15.0,  # Faction heroes are acquired through covert actions
+        normal_item = f"{soldier_class}Rank" if rank > 1 else None
     )
     for (soldier_class, dlc) in [
         ("Ranger", None),
@@ -1003,7 +1004,7 @@ default_soldier_ranks: dict[str, X2WOTCLocationData] = {
         ("Skirmisher", "WOTC"),
         ("Templar", "WOTC"),
     ]
-    for (rank, rank_name) in list(enumerate(DEFAULT_RANK_NAMES))[2:8]
+    for (rank, rank_name) in list(enumerate(DEFAULT_RANK_NAMES))[1:8]
 }
 
 spark_soldier_ranks: dict[str, X2WOTCLocationData] = {
@@ -1014,9 +1015,9 @@ spark_soldier_ranks: dict[str, X2WOTCLocationData] = {
         tags = {"spark", "proving_ground", f"item:SparkRank:{rank - 1}"},
         dlc = "SLG",
         difficulty = 40.0,  # 100 supplies, 2 cores, 20 alloys, 15 elerium (1 PG project)
-        normal_item = "SparkRank"
+        normal_item = "SparkRank" if rank > 1 else None
     )
-    for (rank, rank_name) in list(enumerate(SPARK_RANK_NAMES))[2:8]
+    for (rank, rank_name) in list(enumerate(SPARK_RANK_NAMES))[1:8]
 }
 
 ########################################################################################################################

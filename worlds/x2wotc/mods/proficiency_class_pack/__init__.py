@@ -21,7 +21,7 @@ id = 1265143828
 rule_priority = 0.0
 
 MAX_RANK = 7
-RANKS_STR = ", ".join(f"Ranks[{i-2}]={i}" for i in range(2, MAX_RANK+1))
+RANKS_STR = ", ".join(f"Ranks[{i-1}]={i}" for i in range(1, MAX_RANK+1))
 # Keys are internal names, values are localized names
 SOLDIER_CLASSES = {
     "WOTC_APA_Assault": "Assault Infantry",
@@ -40,9 +40,11 @@ def generate_early(world: "X2WOTCWorld"):
         "Specialist",
         "Sharpshooter",
     ]:
-        for rank in range(2, 8):
-            if world.loc_manager.disable_location(f"{soldier_class}Rank{rank}"):
-                world.item_manager.remove_item(f"{soldier_class}Rank")
+        for rank in range(1, 8):
+            loc_name = f"{soldier_class}Rank{rank}"
+            item_name = world.loc_manager.location_table[loc_name].normal_item
+            if world.loc_manager.disable_location(loc_name) and item_name is not None:
+                world.item_manager.remove_item(item_name)
 
 items: dict[str, X2WOTCItemData] = {
     f"{internal_name}Rank": X2WOTCItemData(
@@ -62,10 +64,10 @@ locations: dict[str, X2WOTCLocationData] = {
         id = get_new_location_id(),
         type = "SoldierRank",
         tags = {localized_name.lower().replace(" ", "_"), f"item:{internal_name}Rank:{rank - 1}"},
-        normal_item = f"{internal_name}Rank"
+        normal_item = f"{internal_name}Rank" if rank > 1 else None
     )
     for internal_name, localized_name in SOLDIER_CLASSES.items()
-    for rank in range(2, MAX_RANK + 1)
+    for rank in range(1, MAX_RANK + 1)
 }
 
 config: dict[str, str] = {

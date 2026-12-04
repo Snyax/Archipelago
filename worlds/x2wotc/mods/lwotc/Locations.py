@@ -492,7 +492,7 @@ lwotc_native_soldier_ranks: dict[str, X2WOTCLocationData] = {
         id = get_new_location_id(),
         type = "SoldierRank",
         tags = {soldier_class.lower(), f"item:{soldier_class}Rank:{rank - 1}"},
-        normal_item = f"{soldier_class}Rank"
+        normal_item = f"{soldier_class}Rank" if rank > 1 else None
     )
     for soldier_class in [
         "Assault",
@@ -504,7 +504,7 @@ lwotc_native_soldier_ranks: dict[str, X2WOTCLocationData] = {
         "Specialist",
         "Technical",
     ]
-    for (rank, rank_name) in list(enumerate(LW_DEFAULT_RANK_NAMES))[2:9]
+    for (rank, rank_name) in list(enumerate(LW_DEFAULT_RANK_NAMES))[1:9]
 }
 
 lwotc_faction_soldier_ranks: dict[str, X2WOTCLocationData] = {
@@ -514,15 +514,16 @@ lwotc_faction_soldier_ranks: dict[str, X2WOTCLocationData] = {
         type = "SoldierRank",
         tags = {soldier_class.lower(), f"item:{soldier_class}Rank:{rank - 1}"},
         dlc = "WOTC",
-        normal_item = f"{soldier_class}Rank"
+        difficulty = 15.0,
+        normal_item = f"{soldier_class}Rank" if rank > 1 else None
     )
     for (soldier_class, rank_names) in [
         ("Skirmisher", LW_DEFAULT_RANK_NAMES),
         ("Reaper", LW_DEFAULT_RANK_NAMES),
         ("Templar", LW_PSI_RANK_NAMES),
     ]
-    for (rank, rank_name) in list(enumerate(rank_names))[2:9]
-    if rank_name not in {"Corporal", "Sergeant"}  # Reuse vanilla Corporal/Sergeant rank locations
+    for (rank, rank_name) in list(enumerate(rank_names))[1:9]
+    if rank_name not in {"Squaddie", "Corporal", "Sergeant"}  # Reuse vanilla Squaddie/Corporal/Sergeant locations
 }
 
 lwotc_spark_soldier_ranks: dict[str, X2WOTCLocationData] = {
