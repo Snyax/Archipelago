@@ -343,12 +343,11 @@ class HintResearchProjects(Choice):
 class SkipMissionTypes(OptionSet):
     """Automatically skip these mission types when they are spawned from a regular calendar event.
     Can be changed in-game via Mod Config Menu.
-    Valid values: 'SupplyRaid', 'CouncilMission', 'ResistanceOp'"""
-    display_name = "Skip Tedious Missions"
+    Valid values: 'SupplyRaid', 'CouncilMission'"""
+    display_name = "Skip Mission Types"
     mission_types = frozenset([
         "SupplyRaid",
         "CouncilMission",
-        "ResistanceOp",
     ])
     valid_keys = mission_types
     default = mission_types
@@ -358,7 +357,7 @@ class DisableCovertActionRisks(OptionSet):
     """Disable these covert action risks.
     Can be changed in-game via Mod Config Menu.
     Valid values: 'Ambush', 'Capture'"""
-    display_name = "Disarm Covert Action Risks"
+    display_name = "Disable Covert Action Risks"
     covert_action_risks = frozenset([
         "Ambush",
         "Capture",

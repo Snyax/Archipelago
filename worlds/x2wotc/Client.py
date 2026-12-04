@@ -571,7 +571,6 @@ class X2WOTCContext(SuperContext):
                 "DEF_HINT_TECH_LOC_FULL": str(hint_research_projects == HintResearchProjects.option_full),
                 "DEF_SKIP_SUPPLY_RAIDS": str("SupplyRaid" in skip_mission_types),
                 "DEF_SKIP_COUNCIL_MISSIONS": str("CouncilMission" in skip_mission_types),
-                "DEF_SKIP_FACTION_MISSIONS": str("ResistanceOp" in skip_mission_types),
                 "DEF_DISABLE_AMBUSH_RISK": str("Ambush" in disable_covert_action_risks),
                 "DEF_DISABLE_CAPTURE_RISK": str("Capture" in disable_covert_action_risks),
                 "DEF_SKIP_RAID_REWARD_MULT_BASE": str(float(self.slot_data.get("supply_raid_reward_base", 0)) / 100.0),
