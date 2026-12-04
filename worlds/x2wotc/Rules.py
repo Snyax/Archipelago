@@ -399,13 +399,14 @@ class RuleManager:
             for tag in loc_data.tags:
                 if tag.startswith("item:"):
                     data = tag[5:].split(":") + [1]
-                    item_rule = self.get_item_count_rule(data[0], int(data[1]))
-                    add_rule(location, item_rule)
+                    if int(data[1]) > 0:
+                        item_rule = self.get_item_count_rule(data[0], int(data[1]))
+                        add_rule(location, item_rule)
 
             #--------------------------------------- Ranksanity rules -------------------------------------------------#
             #----------------------------------------------------------------------------------------------------------#
             for tag in loc_data.tags:
-                if tag.startswith("rank:"):
+                if tag.startswith("rank:") and int(tag[5:]) > 0:
                     rank_rule = self.get_rank_rule(int(tag[5:]))
                     add_rule(location, rank_rule)
 
